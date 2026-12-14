@@ -99,6 +99,22 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 .mode:hover{border-color:var(--blue)}
 .mode:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .mode i{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -3px 0 0 var(--bg);flex:none}
+.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.cert small,.talana small{color:var(--blue);font-weight:500;font-size:13px}
+.cert b{font-weight:600;line-height:1.3}
+.cert p{color:var(--soft);font-size:14px;flex:1}
+.cert a,.mods a{font-weight:600;font-size:14px;text-decoration-color:var(--acc);text-underline-offset:4px;padding:8px 0}
+.cert a:focus-visible,.mods a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.talana{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.talana p.lead{margin-top:8px;font-size:16px}
+.mods{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.mods li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start}
+.mods b{font-weight:600;font-size:15px}
+.mods span{grid-column:1;color:var(--soft);font-size:14px;line-height:1.4}
+.mods a{grid-column:2;grid-row:1/3;padding:2px 0}
+@media(max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.certs,.mods{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.miles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.proj,.sec-head,.cols,.more,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}nav a{font-size:14px}}
@@ -109,7 +125,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 <script>{let m='light';try{m=localStorage.getItem('modo')||'light'}catch(e){}document.documentElement.dataset.mode=m}</script>
 </head>
 <body>
-<nav><div class="wrap"><b>Yeremy Briones</b><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a><button class="mode" id="modo" type="button" aria-pressed="false"><i></i><span>Modo oscuro</span></button></div></nav>
+<nav><div class="wrap"><b>Yeremy Briones</b><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#contacto">Contacto</a><button class="mode" id="modo" type="button" aria-pressed="false"><i></i><span>Modo oscuro</span></button></div></nav>
 
 <header class="band"><div class="wrap">
   <div class="top">
@@ -196,6 +212,20 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
   </div>
 </div></section>
 
+<section class="band" id="certificados" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <h2>Certificados</h2>
+    <p class="lead">19 certificados de mi formación administrativa, de recursos humanos y de inteligencia artificial. Cada uno se abre en PDF.</p>
+  </div>
+  <div class="certs" id="certs"></div>
+  <div class="talana">
+    <small>Talana · noviembre 2026 · 15 módulos</small>
+    <h3>Certificación en Talana, plataforma de RRHH y remuneraciones</h3>
+    <p class="lead">Módulos de la plataforma que usan las empresas chilenas para gestionar personas, sueldos y documentos laborales.</p>
+    <ul class="mods" id="mods"></ul>
+  </div>
+</div></section>
+
 <section class="band contact" id="contacto"><div class="wrap">
   <div>
     <h2>Conversemos</h2>
@@ -235,6 +265,32 @@ const S={
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML=P.map(p=>`<article class="proj"><div class="shot"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${S[p.s]()}</svg></div><div><div class="kind">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p class="d">${esc(p.d)}</p><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links"><a href="${esc(p.r)}">Ver código en GitHub</a>${p.demo?`<a href="${esc(p.demo)}">Abrir demo en línea</a>`:''}${p.apk?`<a href="${esc(p.apk)}">Descargar APK para Android</a>`:''}</div></div></article>`).join('');
 
+const U='https://yeremy-b.github.io/porta/certificados/';
+const C=[
+ {o:'Fundación TACAL · 19 jun 2026 · 360 horas',t:'Asistencia Administrativa Contable Avanzada',d:'Contabilidad, remuneraciones, documentación comercial y gestión administrativa, con el Ministerio de Desarrollo Social y Familia.',f:'tacal-asistencia-administrativa-contable-avanzada.pdf'},
+ {o:'Fundación TACAL · 31 mar 2026',t:'Herramientas Computacionales Intermedias',d:'Uso intermedio de herramientas computacionales para el trabajo de oficina.',f:'tacal-herramientas-computacionales-intermedias.pdf'},
+ {o:'Iplacex · oct 2026 · 18 horas',t:'Herramientas de productividad basadas en IA',d:'Uso de herramientas de inteligencia artificial para trabajar más rápido en tareas diarias.',f:'iplacex-herramientas-productividad-ia.pdf'},
+ {o:'Iplacex · oct 2026 · 18 horas',t:'Inteligencia Artificial: técnicas, aplicaciones y perspectivas',d:'Fundamentos de la inteligencia artificial, sus técnicas y sus usos actuales.',f:'iplacex-ia-tecnicas-aplicaciones-perspectivas.pdf'}
+];
+const T=[
+ ['Remuneraciones','Cálculo y proceso de sueldos y liquidaciones.','remuneraciones'],
+ ['Gestión de personas','Fichas, contratos y datos de cada trabajador.','gestion-de-personas'],
+ ['Licencias médicas','Registro y seguimiento de licencias.','licencias-medicas'],
+ ['Asistencia y turnos','Control de asistencia, horarios y turnos.','asistencia-y-turnos'],
+ ['Firma digital','Firma electrónica de contratos y documentos laborales.','firma-digital'],
+ ['Onboarding','Incorporación de nuevos trabajadores.','onboarding'],
+ ['Reclutamiento y selección','Publicación de ofertas y proceso de selección.','reclutamiento-y-seleccion'],
+ ['Capacitaciones','Planificación y registro de capacitaciones.','capacitaciones'],
+ ['Gestión del desempeño: KPI','Evaluación del desempeño con indicadores.','gestion-desempeno-kpi'],
+ ['Gestión del desempeño: competencias','Evaluación del desempeño por competencias.','gestion-desempeno-competencias'],
+ ['Clima laboral','Encuestas y medición del clima laboral.','clima-laboral'],
+ ['Mediciones organizacionales','Encuestas y mediciones internas.','mediciones-organizacionales'],
+ ['Comunicaciones','Comunicados internos a los equipos.','comunicaciones'],
+ ['Centro de requerimientos','Solicitudes de los trabajadores y su seguimiento.','centro-de-requerimientos'],
+ ['Canal de denuncias','Recepción y gestión confidencial de denuncias.','canal-de-denuncias']
+];
+document.getElementById('certs').innerHTML=C.map(c=>`<div class="cert"><small>${esc(c.o)}</small><b>${esc(c.t)}</b><p>${esc(c.d)}</p><a href="${esc(U+c.f)}" target="_blank" rel="noopener">Ver certificado</a></div>`).join('');
+document.getElementById('mods').innerHTML=T.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span><a href="${esc(U+'talana-'+m[2]+'.pdf')}" target="_blank" rel="noopener" aria-label="Ver certificado de ${esc(m[0])}">Ver</a></li>`).join('');
 const svg=document.getElementById('wave');
 const M=[2018.92,2019.17,2024.83,2026.42,2026.6,2026.83];
 const draw=()=>{
