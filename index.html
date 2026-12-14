@@ -227,7 +227,7 @@ const P=[
   c:['JavaScript','Node.js','Express','Gemini API','PWA','node:test'],r:'https://github.com/Yeremy-B/BITACORA-HABLADA-2.0',demo:'https://bitacora-hablada.ai.studio/',s:'notes'},
  {t:'BH Chat',k:'Dictado y texto a voz en formato chat',d:'Chat de voz minimalista: lo que dices se convierte en mensajes y lo que escribes se lee en voz alta. Corre en el navegador y también como app Android.',
   f:['Burbuja en vivo que muestra la transcripción mientras hablas','Frases rápidas, separadores por día, exportación y atajos de teclado','APK de Android con Capacitor y reconocimiento de voz nativo','Siete archivos de pruebas automatizadas'],
-  c:['JavaScript','PWA','Capacitor','Android','Node.js','Express'],r:'https://github.com/Yeremy-B/BH_Chat',s:'chat'}
+  c:['JavaScript','PWA','Capacitor','Android','Node.js','Express'],r:'https://github.com/Yeremy-B/BH_Chat',apk:'https://github.com/Yeremy-B/BH_Chat/releases/tag/apk',s:'chat'}
 ];
 const ln=(x,y,w,o)=>`<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="currentColor" opacity="${o||.28}"/>`;
 const S={
@@ -237,7 +237,7 @@ const S={
  chat:()=>`<rect x="120" y="22" width="160" height="268" rx="24" fill="currentColor" opacity=".9"/><rect x="128" y="34" width="144" height="244" rx="16" fill="var(--panel)"/><rect x="142" y="56" width="92" height="30" rx="12" fill="var(--chip)" stroke="currentColor" stroke-opacity=".25"/><rect x="170" y="98" width="90" height="30" rx="12" fill="var(--sky)"/><rect x="142" y="140" width="104" height="38" rx="12" fill="var(--chip)" stroke="currentColor" stroke-opacity=".25"/><rect x="186" y="190" width="74" height="26" rx="12" fill="var(--sky)" opacity=".55"/><rect x="128" y="236" width="144" height="42" fill="currentColor" opacity=".08"/><rect x="140" y="246" width="84" height="22" rx="11" fill="var(--chip)"/><circle cx="250" cy="257" r="15" fill="var(--acc)"/><rect x="246" y="248" width="8" height="12" rx="4" fill="#fff"/>`
 };
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML=P.map(p=>`<article class="proj"><div class="shot"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${S[p.s]()}</svg></div><div><div class="kind">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p class="d">${esc(p.d)}</p><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links"><a href="${esc(p.r)}">Ver código en GitHub</a>${p.demo?`<a href="${esc(p.demo)}">Abrir demo en línea</a>`:''}</div></div></article>`).join('');
+document.getElementById('list').innerHTML=P.map(p=>`<article class="proj"><div class="shot"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${S[p.s]()}</svg></div><div><div class="kind">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p class="d">${esc(p.d)}</p><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links"><a href="${esc(p.r)}">Ver código en GitHub</a>${p.demo?`<a href="${esc(p.demo)}">Abrir demo en línea</a>`:''}${p.apk?`<a href="${esc(p.apk)}">Descargar APK para Android</a>`:''}</div></div></article>`).join('');
 
 const svg=document.getElementById('wave');
 const M=[2018.92,2019.17,2024.83,2026.42,2026.6,2026.83];
