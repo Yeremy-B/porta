@@ -7,7 +7,7 @@ La página reúne:
 - **Proyectos destacados:** Práctica Administrativa, BH Enterprise (Bitácora Hablada institucional), Bitácora Hablada 2.0 y BH Chat, con tecnologías, enlaces al código y demos en línea de BH Enterprise y Bitácora Hablada 2.0.
 - **Habilidades:** desarrollo web, soporte TI y administración y gestión comercial.
 - **Experiencia y formación**, y datos de contacto.
-- **Certificados:** 19 certificados en PDF (Fundación TACAL, Iplacex y 15 módulos de Talana), en la carpeta `certificados/`.
+- **Certificados:** 19 certificados en PDF (Fundación TACAL, Iplacex y 15 módulos de Talana), en la carpeta `certificados/`, más el título de Técnico de Nivel Medio en Telecomunicaciones.
 
 ## Cómo verla
 
