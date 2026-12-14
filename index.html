@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Yeremy Briones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a developer showing work to recruiters, confident and tidy
+   IDEA a voice recorder's waveform: his apps are about voice, his career is a recording that grows louder
+   PICTURE a full-width waveform at true time scale 2018-2026 with orange milestone pointers, plus a drawn app screen per project
+   COLOUR aluminium ground, black ink, orange pointer; night graphite
+   TYPE Geist 600 for titles, Geist 400 text
+   LAYOUT laptop: name and readout across the top, waveform full width under it, milestones in a row; phone: name, waveform, milestones stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#ececee);--soft:light-dark(#4a4d53,#a9adb4);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--accink:light-dark(#c23a00,#ff7a3d);--chip:light-dark(#dcdee2,#2a2d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,72px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-weight:600;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.role{font-size:19px;margin-top:14px;font-weight:500}
+.role span{color:var(--accink)}
+.top .lead{margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.read div{background:var(--panel);padding:16px}
+.read strong{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.read span{display:block;font-size:13px;color:var(--soft);margin-top:6px;line-height:1.3}
+.fig{position:relative;height:clamp(170px,22vw,240px);margin-top:34px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.miles{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.miles li{border-top:3px solid var(--acc);padding-top:8px;font-size:14px;line-height:1.35;color:var(--soft)}
+.miles b{display:block;color:var(--ink);font-weight:600;white-space:nowrap}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);margin-bottom:18px}
+.shot{background:var(--chip);border-radius:12px;aspect-ratio:4/3;overflow:hidden;align-self:start}
+.shot svg{width:100%;height:100%;display:block}
+.kind{font-size:14px;color:var(--accink);font-weight:500;margin-bottom:6px}
+.proj p.d{margin-top:10px;color:var(--soft)}
+.proj ul{margin:14px 0 0;padding-left:18px;display:grid;gap:5px}
+.proj li::marker{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{background:var(--chip);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+.links a{font-weight:600;font-size:15px;text-decoration-color:var(--acc);text-underline-offset:4px;padding:8px 0}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.more div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.more p{color:var(--soft);margin-top:6px}
+.dark{background:#141517;color:#ececee}
+.dark .lead,.dark .skill p{color:#a9adb4}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skill{border-top:2px solid #3a3d42;padding-top:16px}
+.skill h3{display:flex;align-items:center;gap:10px}
+.skill h3 i{width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.skill p{margin-top:8px}
+.dark .chips span{background:#2a2d31;color:#ececee}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.jobs time{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.jobs b{display:block;font-weight:600}
+.jobs em{font-style:normal;color:var(--accink);font-size:15px}
+.jobs p{color:var(--soft);margin-top:6px;font-size:15px}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{padding:12px 0;border-top:1px solid var(--line)}
+.edu b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.edu span{font-size:14px;color:var(--soft)}
+.contact{background:var(--acc);color:#111214}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.contact p{max-width:52ch;margin-top:10px;font-size:17px}
+.contact .btn{border-color:#111214;color:#111214}
+.contact .btn.main{background:#111214;color:#fff}
+.mail{font-weight:600;overflow-wrap:anywhere}
+.soft{margin-top:30px;color:#a9adb4;max-width:80ch}
+.soft b{color:#ececee;font-weight:600}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.miles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.proj,.sec-head,.cols,.more,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave rect{animation:none!important}}
+.wave rect{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scaleY(.82)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Yeremy Briones</b><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Yeremy Briones Herrera</h1>
+      <p class="role">Desarrollador Full Stack Junior <span>·</span> Soporte TI <span>·</span> Asistente administrativo y comercial</p>
+      <p class="lead">Construyo aplicaciones web progresivas que funcionan sin conexión, entienden la voz y usan IA para ahorrar trabajo. Antes de programar, pasé años reparando equipos y atendiendo usuarios, y hoy también llevo procesos administrativos y comerciales: contabilidad, remuneraciones, bases de datos y prospección de empresas. Diseño pensando en quien usa el sistema todos los días. Vivo en Chile.</p>
+      <div class="btns">
+        <a class="btn main" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/Yeremy-B">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/yeremy-briones-herrera">LinkedIn</a>
+      </div>
+    </div>
+    <div class="read">
+      <div><strong>7+</strong><span>años en soporte técnico</span></div>
+      <div><strong>4</strong><span>apps publicadas en GitHub</span></div>
+      <div><strong>11</strong><span>cursos y certificaciones</span></div>
+    </div>
+  </div>
+  <div class="fig" aria-label="Trayectoria de 2018 a 2026 dibujada como una onda de voz que crece con el tiempo"><svg id="wave" role="img"></svg></div>
+  <ol class="miles">
+    <li><b>Dic 2018</b>Práctica de soporte TI en SENAMA</li>
+    <li><b>Mar 2019</b>Soporte técnico independiente</li>
+    <li><b>Nov 2024</b>Bootcamp Full Stack en Generation Chile</li>
+    <li><b>Jun–Oct 2026</b>Práctica comercial y administrativa en TACAL</li>
+    <li><b>Ago–Dic 2026</b>Apps de voz y plataforma con tutor IA</li>
+    <li><b>Nov 2026</b>Certificación en Talana: remuneraciones y RRHH</li>
+  </ol>
+</div></header>
+
+<section class="band" id="proyectos" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <h2>Proyectos destacados</h2>
+    <p class="lead">Cuatro aplicaciones propias, de una plataforma educativa con IA a una app Android. Todas tienen el código abierto en GitHub.</p>
+  </div>
+  <div id="list"></div>
+  <div class="more">
+    <div><h3>CV digital con QR</h3><p>Mi currículum como app instalable: dos perfiles, descarga en PDF, código QR para reclutadores, tarjeta de contacto vCard y funcionamiento sin conexión. Hecho con React, TypeScript y jsPDF.</p></div>
+    <div><h3>Sitio web de Chelenko Lodge</h3><p>Plataforma web para un alojamiento real, con base de datos integrada. Estructuré el almacenamiento de datos y apoyé la optimización del sitio (nov 2024 – feb 2025).</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="habilidades"><div class="wrap">
+  <h2>Tres áreas que se apoyan entre sí</h2>
+  <p class="lead" style="margin-bottom:30px">Programo, mantengo los equipos donde corre el software y entiendo los procesos administrativos que ese software tiene que resolver.</p>
+  <div class="skills">
+    <div class="skill"><h3><i></i>Desarrollo web</h3><p>Aplicaciones completas, del navegador al servidor, con IA integrada de forma segura.</p>
+      <div class="chips"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>HTML5</span><span>CSS3</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>SQL</span><span>Firebase</span><span>Bootstrap</span><span>PWA</span><span>Gemini API</span><span>Git y GitHub</span><span>Jira</span><span>Figma</span></div></div>
+    <div class="skill"><h3><i></i>Soporte TI</h3><p>Diagnóstico, armado y reparación de equipos, sistemas operativos y redes, con atención directa a usuarios.</p>
+      <div class="chips"><span>Help Desk</span><span>Hardware PC y móvil</span><span>Mantenimiento preventivo y correctivo</span><span>Windows</span><span>Linux</span><span>Telefonía IP (VoIP)</span><span>Informes técnicos</span><span>Google Cloud</span></div></div>
+    <div class="skill"><h3><i></i>Administración y gestión comercial</h3><p>Contabilidad, RRHH, documentación comercial y prospección de empresas, con Excel, Microsoft 365, Talana y herramientas de IA.</p>
+      <div class="chips"><span>Asientos contables</span><span>Remuneraciones</span><span>Finiquitos y contratos</span><span>Licencias médicas</span><span>Facturas y guías de despacho</span><span>Órdenes de compra</span><span>Talana</span><span>Excel</span><span>Microsoft 365</span><span>Bases de datos</span><span>LinkedIn</span><span>Apollo.io</span><span>Hunter.io</span><span>ChatGPT y Gemini</span></div></div>
+  </div>
+  <p class="soft"><b>Cómo trabajo:</b> en equipo y en entornos multidisciplinarios, me adapto rápido a herramientas nuevas, resuelvo problemas con método y cuido la puntualidad y la calidad de lo que entrego.</p>
+</div></section>
+
+<section class="band" id="experiencia"><div class="wrap cols">
+  <div>
+    <h2>Experiencia</h2>
+    <ol class="jobs">
+      <li><time>Jun – Oct 2026</time><div><b>Práctica comercial y administrativa</b><em>Fundación TACAL</em><p>Construí y actualicé bases de datos de empresas e instituciones. Prospecté contactos e identifiqué cargos directivos con LinkedIn y Apollo.io, validé correos con Hunter.io e investigué con apoyo de ChatGPT y Gemini. También apoyé la gestión documental y el seguimiento de procesos.</p></div></li>
+      <li><time>Ene – Jun 2026</time><div><b>Asistente de cafetería y apoyo operativo</b><em>ManpowerGroup</em><p>Coordinación de insumos y control de inventario en oficinas corporativas.</p></div></li>
+      <li><time>Nov 2024 – Feb 2025</time><div><b>Desarrollo web</b><em>Chelenko Lodge</em><p>Sitio web con base de datos integrada para la plataforma del alojamiento.</p></div></li>
+      <li><time>Mar 2019 – hoy</time><div><b>Soporte técnico informático</b><em>Servicio independiente</em><p>Diagnóstico, armado, mantenimiento y reparación de computadores y móviles; instalación de sistemas y atención a clientes.</p></div></li>
+      <li><time>Dic 2018 – Mar 2019</time><div><b>Práctica en soporte técnico</b><em>SENAMA</em><p>Soporte a usuarios institucionales, puesta en marcha de una red de telefonía IP e informes en Excel.</p></div></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Formación</h2>
+    <ul class="edu">
+      <li><b>Asistencia Administrativa Contable Avanzada</b><span>Fundación TACAL</span></li>
+      <li><b>Talana: remuneraciones, licencias médicas, asistencia y turnos</b><span>Academia Talana · nov 2026</span></li>
+      <li><b>Herramientas digitales para la productividad administrativa y la gestión de usuarios</b><span>Fundación TACAL · nov 2026</span></li>
+      <li><b>IA: técnicas, aplicaciones y perspectivas</b><span>Iplacex · oct 2026 · MOOC con certificado</span></li>
+      <li><b>Herramientas de productividad basadas en IA</b><span>Iplacex · oct 2026 · MOOC con certificado</span></li>
+      <li><b>Excel aplicado a administración, contabilidad y RRHH</b><span>Fundación TACAL · ene – jun 2026</span></li>
+      <li><b>Herramientas computacionales Microsoft 365</b><span>Fundación TACAL · nov – dic 2025</span></li>
+      <li><b>Desarrollador Full Stack JavaScript</b><span>Generation Chile · nov 2024 – feb 2025</span></li>
+      <li><b>Curso Google Cloud, con certificación</b><span>Google · oct 2024</span></li>
+      <li><b>Ingeniería en Telecomunicaciones (no finalizada)</b><span>INACAP · 2020 – 2021</span></li>
+      <li><b>Creación y edición de planillas en Excel · Manejo intermedio de datos en Excel</b><span>Valero Servicios Educacionales · dic 2019</span></li>
+      <li><b>Técnico de Nivel Medio en Telecomunicaciones</b><span>Instituto Cumbre de Cóndores Oriente · 2015 – 2018</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+  <div>
+    <h2>Conversemos</h2>
+    <p>Busco un puesto en desarrollo web, soporte TI o administración. Escríbeme a <span class="mail">ybrionesherrera00@gmail.com</span> o llámame al <span class="mail">+56 9 2764 3043</span>.</p>
+  </div>
+  <div class="btns">
+    <a class="btn main" href="mailto:ybrionesherrera00@gmail.com">Enviar correo</a>
+    <a class="btn" href="https://wa.me/56927643043">WhatsApp</a>
+    <a class="btn" href="https://www.linkedin.com/in/yeremy-briones-herrera">LinkedIn</a>
+    <a class="btn" href="https://github.com/Yeremy-B">GitHub</a>
+  </div>
+</div></section>
+<footer><div class="wrap">Yeremy Briones Herrera · Chile · 2026</div></footer>
+
+<script>
+{
+const P=[
+ {t:'Práctica Administrativa',k:'Plataforma educativa con tutor IA',d:'Aplicación para que estudiantes de Asistente Administrativo Contable practiquen Contabilidad, Excel y Word. Cada módulo avanza por niveles, y el siguiente se abre solo al lograr el 100% en el actual.',
+  f:['Libro diario con IVA 19% y cuadratura en vivo, y cálculo de remuneraciones con descuentos AFP','Hoja de cálculo en el navegador con fórmulas en español e inglés, más plantillas .xlsx descargables','Revisión de archivos .docx reales leyendo su XML interno, y retroalimentación paso a paso con Gemini','Inicio de sesión con Google, IA solo en el servidor y límite de solicitudes por usuario'],
+  c:['React 19','TypeScript','Vite','Tailwind CSS','Express','Firebase','Gemini API','Vitest'],r:'https://github.com/Yeremy-B/Practicas_administrativas',s:'map'},
+ {t:'BH Enterprise',k:'Bitácora Hablada · versión institucional',d:'Plataforma de gestión documental para actas, minutas y bitácoras que se dictan por voz. Tiene un espacio personal y otro institucional, compartido por dominio de correo.',
+  f:['Folios automáticos por departamento, prioridades, estados, responsables y plazos','Dictado en tiempo real y lectura en voz alta con voces latinoamericanas','Sincronización con Firestore, reglas de seguridad y respaldo local sin conexión','Impresión con membrete oficial personalizable'],
+  c:['JavaScript','Firebase Auth','Firestore','PWA','Web Speech API','Vercel'],r:'https://github.com/Yeremy-B/BITACORA_HABLADA_INSTITUCIONAL',demo:'https://bitacora-hablada-institucional.vercel.app',s:'doc'},
+ {t:'Bitácora Hablada 2.0',k:'Notas por voz con asistente IA',d:'App local-first para escribir, dictar, escuchar y guardar notas. Funciona sin conexión y se instala como aplicación.',
+  f:['Filtro propio que corrige las repeticiones del dictado en Chrome Android y Safari iOS','Asistente Gemini que puntúa el dictado, sugiere títulos, resume y extrae tareas','Respaldo local cuando no hay internet, para no cortar el trabajo','Carpetas, papelera, exportación, respaldo y envío por WhatsApp'],
+  c:['JavaScript','Node.js','Express','Gemini API','PWA','node:test'],r:'https://github.com/Yeremy-B/BITACORA-HABLADA-2.0',s:'notes'},
+ {t:'BH Chat',k:'Dictado y texto a voz en formato chat',d:'Chat de voz minimalista: lo que dices se convierte en mensajes y lo que escribes se lee en voz alta. Corre en el navegador y también como app Android.',
+  f:['Burbuja en vivo que muestra la transcripción mientras hablas','Frases rápidas, separadores por día, exportación y atajos de teclado','APK de Android con Capacitor y reconocimiento de voz nativo','Siete archivos de pruebas automatizadas'],
+  c:['JavaScript','PWA','Capacitor','Android','Node.js','Express'],r:'https://github.com/Yeremy-B/BH_Chat',s:'chat'}
+];
+const ln=(x,y,w,o)=>`<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="currentColor" opacity="${o||.28}"/>`;
+const S={
+ map:()=>{let g='<rect x="40" y="40" width="320" height="220" rx="14" fill="var(--panel)"/>';const pts=[[90,210],[160,150],[240,190],[310,110]];g+=`<path d="M90 210 C120 160 130 150 160 150 S220 200 240 190 S290 120 310 110" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>`;pts.forEach((p,i)=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="22" fill="${i<2?'#ff4f00':'var(--chip)'}" stroke="currentColor" stroke-opacity="${i<2?0:.35}" stroke-width="2"/>`;g+=i<2?`<path d="M${p[0]-8} ${p[1]} l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`:`<rect x="${p[0]-6}" y="${p[1]-4}" width="12" height="10" rx="2" fill="currentColor" opacity=".45"/>`});g+=ln(64,64,120,.5)+ln(64,80,80);for(let i=0;i<4;i++)g+=`<rect x="${236+i*28}" y="58" width="22" height="22" rx="4" fill="currentColor" opacity="${.12+i*.06}"/>`;return g},
+ doc:()=>`<rect x="92" y="34" width="216" height="248" rx="8" fill="var(--panel)"/><rect x="92" y="34" width="216" height="40" rx="8" fill="currentColor" opacity=".85"/><rect x="92" y="62" width="216" height="12" fill="currentColor" opacity=".85"/><rect x="112" y="48" width="70" height="10" rx="5" fill="var(--panel)"/><rect x="232" y="90" width="58" height="20" rx="10" fill="#ff4f00"/>${ln(112,96,90,.5)}${ln(112,126,176)}${ln(112,142,160)}${ln(112,158,170)}${ln(112,174,120)}${ln(112,204,176)}${ln(112,220,140)}<path d="M120 258 c10 -14 18 6 28 -6 s14 8 26 -4" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2.5"/><circle cx="276" cy="250" r="20" fill="#ff4f00"/><rect x="271" y="238" width="10" height="16" rx="5" fill="#fff"/><path d="M266 249 a10 10 0 0 0 20 0 M276 259 v5" fill="none" stroke="#fff" stroke-width="2.5"/>`,
+ notes:()=>{let g='<rect x="40" y="36" width="320" height="228" rx="14" fill="var(--panel)"/><rect x="40" y="36" width="100" height="228" rx="14" fill="currentColor" opacity=".07"/>';for(let i=0;i<4;i++)g+=`<rect x="54" y="${58+i*30}" width="72" height="18" rx="5" fill="${i==1?'#ff4f00':'currentColor'}" opacity="${i==1?1:.16}"/>`;for(let i=0;i<3;i++){g+=ln(160,62+i*56,150,.55)+ln(160,78+i*56,180)+ln(160,92+i*56,120)}g+=`<circle cx="318" cy="226" r="24" fill="currentColor" opacity=".9"/><path d="M318 212 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#ff4f00"/>`;return g},
+ chat:()=>`<rect x="120" y="22" width="160" height="268" rx="24" fill="currentColor" opacity=".9"/><rect x="128" y="34" width="144" height="244" rx="16" fill="var(--panel)"/><rect x="142" y="56" width="92" height="30" rx="12" fill="var(--chip)" stroke="currentColor" stroke-opacity=".25"/><rect x="170" y="98" width="90" height="30" rx="12" fill="#2fa66a"/><rect x="142" y="140" width="104" height="38" rx="12" fill="var(--chip)" stroke="currentColor" stroke-opacity=".25"/><rect x="186" y="190" width="74" height="26" rx="12" fill="#2fa66a" opacity=".55"/><rect x="128" y="236" width="144" height="42" fill="currentColor" opacity=".08"/><rect x="140" y="246" width="84" height="22" rx="11" fill="var(--chip)"/><circle cx="250" cy="257" r="15" fill="#ff4f00"/><rect x="246" y="248" width="8" height="12" rx="4" fill="#fff"/>`
+};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=P.map(p=>`<article class="proj"><div class="shot"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${S[p.s]()}</svg></div><div><div class="kind">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p class="d">${esc(p.d)}</p><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links"><a href="${esc(p.r)}">Ver código en GitHub</a>${p.demo?`<a href="${esc(p.demo)}">Abrir demo en línea</a>`:''}</div></div></article>`).join('');
+
+const svg=document.getElementById('wave');
+const M=[2018.92,2019.17,2024.83,2026.42,2026.6,2026.83];
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const x0=4,x1=W-4,y0=8,yb=H-26,mid=(y0+yb)/2,half=(yb-y0)/2,a=2018,b=2027;
+  const X=t=>x0+(t-a)/(b-a)*(x1-x0);
+  let s=7,rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const step=W<520?5:6,bw=step-2;let bars='';
+  for(let x=x0;x<x1-bw;x+=step){const t=a+(x-x0)/(x1-x0)*(b-a);
+    const grow=t<2024.83?.22+.05*(t-a):.6+.35*Math.min(1,(t-2024.83)/2);
+    const h=Math.max(3,half*grow*(.45+.55*rnd()));
+    const hot=t>=2024.83;bars+=`<rect x="${x.toFixed(1)}" y="${(mid-h).toFixed(1)}" width="${bw}" height="${(h*2).toFixed(1)}" rx="${bw/2}" fill="${hot?'#ff4f00':'currentColor'}" opacity="${hot?1:.38}" style="animation-delay:${(-rnd()*2.4).toFixed(2)}s"/>`}
+  let ticks='';for(let y=2018;y<=2026;y++){if(W<520&&y%2)continue;const xx=X(y);ticks+=`<line x1="${xx}" x2="${xx}" y1="${yb+4}" y2="${yb+10}" stroke="currentColor" stroke-opacity=".5"/><text x="${xx}" y="${H-2}" font-size="13" text-anchor="${y==2018?'start':'middle'}" fill="currentColor" fill-opacity=".7">${y}</text>`}
+  let marks=M.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${y0}" y2="${yb}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${X(t)}" cy="${y0+3}" r="4" fill="#ff4f00" stroke="var(--bg)" stroke-width="2"/>`).join('');
+  svg.innerHTML=`<g class="wave">${bars}</g>${marks}<line x1="${x0}" x2="${x1}" y1="${yb+4}" y2="${yb+4}" stroke="currentColor" stroke-opacity=".35"/>${ticks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>

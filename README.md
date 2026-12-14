@@ -1,1 +1,18 @@
-# porta
+# Portafolio de Yeremy Briones Herrera
+
+Portafolio web de Yeremy Briones Herrera: Desarrollador Full Stack Junior, Soporte TI y Asistente administrativo y comercial en Chile.
+
+La página reúne:
+
+- **Proyectos destacados:** Práctica Administrativa, BH Enterprise (Bitácora Hablada institucional), Bitácora Hablada 2.0 y BH Chat, con tecnologías y enlaces al código.
+- **Habilidades:** desarrollo web, soporte TI y administración y gestión comercial.
+- **Experiencia y formación**, y datos de contacto.
+
+## Cómo verla
+
+Es un solo archivo, `index.html`, sin dependencias de compilación. Ábrelo en el navegador o publícalo con GitHub Pages (Settings → Pages → rama `main`, carpeta raíz).
+
+## Contacto
+
+- GitHub: https://github.com/Yeremy-B
+- LinkedIn: https://www.linkedin.com/in/yeremy-briones-herrera
