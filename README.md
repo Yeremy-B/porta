@@ -4,7 +4,7 @@ Portafolio web de Yeremy Briones Herrera: Desarrollador Full Stack Junior, Sopor
 
 La página reúne:
 
-- **Proyectos destacados:** Práctica Administrativa, BH Enterprise (Bitácora Hablada institucional), Bitácora Hablada 2.0 y BH Chat, con tecnologías y enlaces al código.
+- **Proyectos destacados:** Práctica Administrativa, BH Enterprise (Bitácora Hablada institucional), Bitácora Hablada 2.0 y BH Chat, con tecnologías, enlaces al código y demos en línea de BH Enterprise y Bitácora Hablada 2.0.
 - **Habilidades:** desarrollo web, soporte TI y administración y gestión comercial.
 - **Experiencia y formación**, y datos de contacto.
 
