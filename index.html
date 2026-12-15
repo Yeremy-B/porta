@@ -64,9 +64,11 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .chips span{background:var(--bluesoft);color:var(--blue);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:500}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
 .links a{font-weight:600;font-size:15px;text-decoration-color:var(--acc);text-underline-offset:4px;padding:8px 0}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
-.more>div{border:1px solid var(--line);border-radius:14px;padding:18px}
-.more p{color:var(--soft);margin-top:6px}
+.cvbox{max-width:640px;margin:8px auto 0;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px);scroll-margin-top:90px}
+.cvbox p{color:var(--soft);margin-top:8px}
+.cvbox .links{justify-content:center}
+nav a.navcv{border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:500}
+nav a.navcv:hover,nav a.navcv:focus-visible{background:var(--blue);color:var(--bg)}
 .dark{background:#141517;color:#ececee}
 .dark .lead,.dark .skill p{color:#a9adb4}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -118,7 +120,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 @media(max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.certs,.mods{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.miles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.proj,.sec-head,.cols,.more,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.proj,.sec-head,.cols,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}nav a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave rect{animation:none!important}}
 .wave rect{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
@@ -127,7 +129,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 <script>{let m='light';try{m=localStorage.getItem('modo')||'light'}catch(e){}document.documentElement.dataset.mode=m}</script>
 </head>
 <body>
-<nav><div class="wrap"><b>Yeremy Briones</b><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#contacto">Contacto</a><button class="mode" id="modo" type="button" aria-pressed="false"><i></i><span>Modo oscuro</span></button></div></nav>
+<nav><div class="wrap"><b>Yeremy Briones</b><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#contacto">Contacto</a><a class="navcv" href="#cvs">CVs</a><button class="mode" id="modo" type="button" aria-pressed="false"><i></i><span>Modo oscuro</span></button></div></nav>
 
 <header class="band"><div class="wrap">
   <div class="top">
@@ -164,9 +166,10 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
     <p class="lead">Cuatro aplicaciones propias, de una plataforma educativa con IA a una app Android. Todas tienen el código abierto en GitHub.</p>
   </div>
   <div id="list"></div>
-  <div class="more">
-    <div><h3>CV digital con QR</h3><p>Mi currículum como app instalable: dos perfiles, descarga en PDF, código QR para reclutadores, tarjeta de contacto vCard y funcionamiento sin conexión. Hecho con React, TypeScript y jsPDF.</p><div class="links"><a href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">CV Desarrollo y Soporte TI (PDF)</a><a href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf" target="_blank" rel="noopener">CV Administrativo y Contable (PDF)</a></div></div>
-    <div><h3>Sitio web de Chelenko Lodge</h3><p>Plataforma web para un alojamiento real, con base de datos integrada. Estructuré el almacenamiento de datos y apoyé la optimización del sitio (nov 2024 – feb 2025).</p></div>
+  <div class="cvbox" id="cvs">
+    <h3>Mi currículum en PDF</h3>
+    <p>Tengo dos versiones según el perfil que buscas: una para desarrollo web y soporte TI, y otra para cargos administrativos y contables.</p>
+    <div class="links"><a href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">CV Desarrollo y Soporte TI (PDF)</a><a href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf" target="_blank" rel="noopener">CV Administrativo y Contable (PDF)</a></div>
   </div>
 </div></section>
 
