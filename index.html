@@ -122,15 +122,14 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.miles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.proj,.sec-head,.cols,.contact .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}nav a{font-size:14px}}
-.menu{display:none}
-.navlinks{display:contents}
-@media(max-width:760px){
-nav .wrap{flex-wrap:nowrap;gap:8px;padding:8px 16px;position:relative}
-nav b{font-size:15px;white-space:nowrap}
-nav a.navcv{padding:5px 12px;font-size:14px}
+/* menú compacto en todas las pantallas */
+nav .wrap{max-width:none;flex-wrap:nowrap;gap:10px;padding:10px max(5vw,16px,calc((100% - 1240px)/2));position:relative}
+nav b{white-space:nowrap}
+nav a.navcv{padding:5px 14px;font-size:14px}
 .mode{min-height:38px;padding:0 11px}
 .mode span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .menu{display:inline-flex;align-items:center;justify-content:center;width:40px;height:38px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;padding:0;flex:none}
+.menu:hover{border-color:var(--blue)}
 .menu:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .menu i,.menu i::before,.menu i::after{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
 .menu i{position:relative}
@@ -140,17 +139,32 @@ nav a.navcv{padding:5px 12px;font-size:14px}
 nav.open .menu i{background:transparent}
 nav.open .menu i::before{top:0;transform:rotate(45deg)}
 nav.open .menu i::after{top:0;transform:rotate(-45deg)}
-.navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:4px 16px 10px;box-shadow:0 10px 18px rgba(0,0,0,.12)}
+.navlinks{display:none;position:absolute;top:calc(100% + 8px);right:max(5vw,16px,calc((100% - 1240px)/2));width:260px;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px;box-shadow:0 12px 28px rgba(0,0,0,.14)}
 nav.open .navlinks{display:flex}
 .navlinks a{padding:11px 0;font-size:16px;border-top:1px solid var(--line)}
 .navlinks a:first-child{border-top:0}
+/* portada compacta */
+header.band{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(28px,3vw,44px)}
+header h1{font-size:clamp(34px,4.2vw,52px)}
+.role{font-size:17px;margin-top:10px}
+.top .lead{font-size:16px;margin-top:12px}
+header .btns{margin-top:18px}
+header .btn{min-height:40px;padding:0 16px;font-size:14px}
+.read div{padding:14px}
+.read strong{font-size:clamp(26px,2.6vw,32px)}
+.fig{height:clamp(96px,11vw,140px);margin-top:24px}
+.miles{gap:12px}
+@media(max-width:760px){
+nav .wrap{gap:8px;padding:8px 16px}
+nav b{font-size:15px}
+.navlinks{top:100%;left:0;right:0;width:auto;border-radius:0;border-width:0 0 1px;background:var(--bg);padding:4px 16px 10px;box-shadow:0 10px 18px rgba(0,0,0,.12)}
 header.band{padding-top:20px;padding-bottom:28px}
 header h1{font-size:34px}
 .role{font-size:16px;margin-top:8px}
 .top{gap:18px}
 .top .lead{font-size:15px;margin-top:10px}
 header .btns{margin-top:16px}
-header .btn{min-height:40px;padding:0 14px;font-size:14px}
+header .btn{padding:0 14px}
 .read div{padding:12px}
 .read strong{font-size:26px}
 .read span{font-size:12px}
@@ -359,6 +373,8 @@ const nv=document.querySelector('nav'),mn=document.getElementById('menu');
 const closeMenu=()=>{nv.classList.remove('open');mn.setAttribute('aria-expanded','false');mn.setAttribute('aria-label','Abrir menú')};
 mn.addEventListener('click',()=>{const o=nv.classList.toggle('open');mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
 nv.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){closeMenu();mn.focus()}});
+document.addEventListener('click',e=>{if(nv.classList.contains('open')&&!nv.contains(e.target))closeMenu()});
 const mb=document.getElementById('modo');
 const setMode=m=>{document.documentElement.dataset.mode=m;mb.querySelector('span').textContent=m==='dark'?'Modo claro':'Modo oscuro';mb.setAttribute('aria-pressed',m==='dark');try{localStorage.setItem('modo',m)}catch(e){}};
 setMode(document.documentElement.dataset.mode==='dark'?'dark':'light');
