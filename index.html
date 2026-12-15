@@ -42,9 +42,6 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 .btn.main{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--blue)}
-.btn.cv{border-color:var(--blue);color:var(--blue)}
-.btn.cv::before{content:"↓";font-weight:600}
-.contact .btn.cv{border-color:#111214;color:#111214}
 .btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .read div{background:var(--panel);padding:16px}
@@ -68,7 +65,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
 .links a{font-weight:600;font-size:15px;text-decoration-color:var(--acc);text-underline-offset:4px;padding:8px 0}
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
-.more div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.more>div{border:1px solid var(--line);border-radius:14px;padding:18px}
 .more p{color:var(--soft);margin-top:6px}
 .dark{background:#141517;color:#ececee}
 .dark .lead,.dark .skill p{color:#a9adb4}
@@ -140,8 +137,6 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
       <p class="lead">Construyo aplicaciones web progresivas que funcionan sin conexión, entienden la voz y usan IA para ahorrar trabajo. Antes de programar, pasé años reparando equipos y atendiendo usuarios, y hoy también llevo procesos administrativos y comerciales: contabilidad, remuneraciones, bases de datos y prospección de empresas. Diseño pensando en quien usa el sistema todos los días. Vivo en Chile.</p>
       <div class="btns">
         <a class="btn main" href="#proyectos">Ver proyectos</a>
-        <a class="btn cv" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">CV Desarrollo y Soporte TI (PDF)</a>
-        <a class="btn cv" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf" target="_blank" rel="noopener">CV Administrativo y Contable (PDF)</a>
         <a class="btn" href="https://github.com/Yeremy-B">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/yeremy-briones-herrera">LinkedIn</a>
       </div>
@@ -170,7 +165,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
   </div>
   <div id="list"></div>
   <div class="more">
-    <div><h3>CV digital con QR</h3><p>Mi currículum como app instalable: dos perfiles, descarga en PDF, código QR para reclutadores, tarjeta de contacto vCard y funcionamiento sin conexión. Hecho con React, TypeScript y jsPDF.</p></div>
+    <div><h3>CV digital con QR</h3><p>Mi currículum como app instalable: dos perfiles, descarga en PDF, código QR para reclutadores, tarjeta de contacto vCard y funcionamiento sin conexión. Hecho con React, TypeScript y jsPDF.</p><div class="links"><a href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">CV Desarrollo y Soporte TI (PDF)</a><a href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf" target="_blank" rel="noopener">CV Administrativo y Contable (PDF)</a></div></div>
     <div><h3>Sitio web de Chelenko Lodge</h3><p>Plataforma web para un alojamiento real, con base de datos integrada. Estructuré el almacenamiento de datos y apoyé la optimización del sitio (nov 2024 – feb 2025).</p></div>
   </div>
 </div></section>
@@ -242,8 +237,6 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
     <a class="btn" href="https://wa.me/56927643043">WhatsApp</a>
     <a class="btn" href="https://www.linkedin.com/in/yeremy-briones-herrera">LinkedIn</a>
     <a class="btn" href="https://github.com/Yeremy-B">GitHub</a>
-    <a class="btn cv" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">CV Desarrollo y Soporte TI (PDF)</a>
-    <a class="btn cv" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf" target="_blank" rel="noopener">CV Administrativo y Contable (PDF)</a>
   </div>
 </div></section>
 <footer><div class="wrap">Yeremy Briones Herrera · Chile · 2026</div></footer>
