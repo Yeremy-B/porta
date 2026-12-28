@@ -185,8 +185,8 @@ header .btn{padding:0 14px}
 .pills button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pills button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-[data-perfil]>*,.links a[data-perfil]{transition:opacity .4s,filter .4s}
-.dim>*,.links a.dim{opacity:.35;filter:grayscale(.8)}
+.proj>.shot,.proj>div,.skill>h3,.skill>p,.skill>.chips,.links a[data-perfil]{transition:filter .4s}
+.dim>.shot,.proj.dim>div,.skill.dim>h3,.skill.dim>p,.skill.dim>.chips,.links a.dim{filter:opacity(.35) grayscale(.8)}
 .links a.hit{color:var(--blue)}
 /* copiar correo */
 button.btn{background:transparent;font-family:inherit;cursor:pointer}
@@ -205,7 +205,7 @@ nav.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.08)}
 h1 .w{display:inline-block}
 .fx h1 .w.rv{transform:translate3d(0,.5em,0)}
 .fx h1 .w.rv.in{transform:none}
-.fx .fig{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.65,0,.35,1) .15s}
+.fx .fig{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .35s}
 .fx .fig.in{clip-path:inset(0 0 0 0)}
 .fx .fig.done{clip-path:none}
 .fig{touch-action:pan-y}
@@ -522,7 +522,9 @@ try{
   const h1=document.querySelector('header h1');const words=h1.textContent.trim().split(/\s+/);h1.textContent='';
   words.forEach((w,i)=>{if(i)h1.append(' ');const s=document.createElement('span');s.className='w';s.textContent=w;h1.append(s)});
   add([...h1.querySelectorAll('.w')],.09);
-  add(miles,.06);miles.forEach(li=>li.style.setProperty('--d',(parseFloat(li.style.getPropertyValue('--d'))+.5)+'s'));
+  add([...document.querySelectorAll('header .role,header .lead,header .btns,header .read')],.12);
+  document.querySelectorAll('header .role,header .lead,header .btns,header .read').forEach(el=>el.style.setProperty('--d',(parseFloat(el.style.getPropertyValue('--d'))+.3)+'s'));
+  add(miles,.08);miles.forEach(li=>li.style.setProperty('--d',(parseFloat(li.style.getPropertyValue('--d'))+1)+'s'));
   /* secciones */
   document.querySelectorAll('.sec-head,#habilidades>.wrap>h2,#experiencia h2,.cvbox,.talana,.soft').forEach(el=>el.classList.add('rv'));
   document.querySelectorAll('.skills .skill').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*.12)+'s');add([...el.querySelectorAll('.chips span')],.025)});
@@ -539,7 +541,7 @@ try{
   /* cifras que cuentan */
   document.querySelectorAll('.read strong').forEach(el=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],suf=m[2];el.textContent='0'+suf;
     const go=()=>{const t0=performance.now(),dur=1400;const f=now=>{const p=clamp((now-t0)/dur,0,1),k=1-Math.pow(1-p,3);el.textContent=Math.round(n*k)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();setTimeout(go,250)}});o.observe(el)});
+    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();setTimeout(go,700)}});o.observe(el)});
   /* texto que se ilumina palabra por palabra */
   const lead=document.querySelector('#habilidades .lead');const lw=lead.textContent.trim().split(/\s+/);lead.textContent='';lead.classList.add('words');
   const wds=lw.map((w,i)=>{if(i)lead.append(' ');const s=document.createElement('span');s.className='wd';s.textContent=w;lead.append(s);return s});
