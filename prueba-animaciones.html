@@ -203,6 +203,7 @@ h1 .w{display:inline-block}
 @media(hover:hover){html .certs .cert:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 14px 30px rgba(0,0,0,.1)}}
 .fx .chips span.rv{transform:scale(.8)}
 .fx .chips span.rv.in{transform:none}
+header .wrap{transform-origin:50% 0}
 #habilidades .lead.words{font-size:clamp(19px,2.2vw,26px);line-height:1.4;max-width:46ch;color:#ececee}
 .words .wd{opacity:.24;transition:opacity .35s}
 .words .wd.lit{opacity:1}
@@ -504,7 +505,7 @@ else try{
   const hw=document.querySelector('header .wrap'),ct=document.querySelector('.contact h2');
   let pend=false;
   const frame=()=>{pend=false;base();const vh=innerHeight;
-    const hh=hw.offsetHeight,hp=clamp(scrollY/hh,0,1);hw.style.transform=hp?`translateY(${(hp*hh*.18).toFixed(1)}px) scale(${(1-hp*.05).toFixed(4)})`:'';hw.style.opacity=hp?(1-hp*.6).toFixed(3):'';
+    const hh=hw.offsetHeight,hp=clamp(scrollY/hh,0,1);hw.style.transform=hp?`scale(${(1-hp*.06).toFixed(4)})`:'';hw.style.opacity=hp?(1-hp*.7).toFixed(3):'';
     for(const o of projs){const r=o.p.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;let p=clamp((vh-r.top)/(vh*.55),0,1);p=1-Math.pow(1-p,2);
       o.p.style.transform=p<1?`scale(${(.93+.07*p).toFixed(4)})`:'';o.p.style.opacity=p<1?(.35+.65*p).toFixed(3):'';
       o.py=clamp(((r.top+r.height/2)-vh/2)*-.05,-18,18);paint(o)}
