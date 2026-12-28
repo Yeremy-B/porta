@@ -217,7 +217,11 @@ header .wrap{transform-origin:50% 0}
 .fx .btn.rv.in.settled{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,background-color .2s}
 .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s,background-color .2s}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(prefers-reduced-motion:reduce){.prog{display:none}.cert,.btn,.shot svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.cert,.btn,.shot svg{transition:none}}
+/* modo calmado: si el equipo pide reducir movimiento, solo aparecen con un fundido, sin desplazamientos */
+.fx.calm .rv{transform:none!important;transition:opacity .6s ease;transition-delay:var(--d,0s)}
+.fx.calm .fig{clip-path:none}
+.fx.calm .jobs li::before{transform:none;transition:none}
 @media print{.fx .rv,.fx .fig,.fx .proj,.words .wd{opacity:1!important;transform:none!important;clip-path:none!important}.prog{display:none}}
 </style>
 <script>{let m='light';try{m=localStorage.getItem('modo')||'light'}catch(e){}document.documentElement.dataset.mode=m}</script>
@@ -464,9 +468,8 @@ mb.addEventListener('click',e=>{
 },true);
 /* barra de avance y sombra del menú (también sin animaciones) */
 const base=()=>{const max=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?clamp(scrollY/max,0,1):0})`;nav.classList.toggle('scrolled',scrollY>8)};
-if(reduce){addEventListener('scroll',base,{passive:true});base();}
-else try{
-  root.classList.add('fx');
+try{
+  root.classList.add('fx');if(reduce)root.classList.add('calm');
   const add=(els,step,cls='rv')=>els.forEach((el,i)=>{el.classList.add(cls);el.style.setProperty('--d',(i*step).toFixed(2)+'s')});
   /* portada */
   const h1=document.querySelector('header h1');const words=h1.textContent.trim().split(/\s+/);h1.textContent='';
@@ -481,6 +484,7 @@ else try{
   add([...document.querySelectorAll('.jobs li')],.08);add([...document.querySelectorAll('.edu li')],.04);
   add([...document.querySelectorAll('.cert')],.06);add([...document.querySelectorAll('.mods li')],.03);
   add([...document.querySelectorAll('.contact .btn')],.07);
+  if(reduce)document.querySelectorAll('.proj').forEach(el=>el.classList.add('rv'));
   /* aparecer al entrar en pantalla */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv,.fig').forEach(el=>io.observe(el));
@@ -497,20 +501,20 @@ else try{
   /* inclinación 3D de las pantallas de cada proyecto */
   const projs=[...document.querySelectorAll('.proj')].map(p=>({p,shot:p.querySelector('.shot'),svg:p.querySelector('.shot svg'),rx:0,ry:0,s:1,py:0}));
   const paint=o=>{o.svg.style.transform=`translateY(${o.py.toFixed(1)}px) rotateX(${o.rx.toFixed(2)}deg) rotateY(${o.ry.toFixed(2)}deg) scale(${o.s})`};
-  if(fine)projs.forEach(o=>{o.shot.addEventListener('pointermove',e=>{const r=o.shot.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;o.rx=-y*10;o.ry=x*12;o.s=1.04;o.shot.classList.add('tilt');paint(o)});
+  if(fine&&!reduce)projs.forEach(o=>{o.shot.addEventListener('pointermove',e=>{const r=o.shot.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;o.rx=-y*10;o.ry=x*12;o.s=1.04;o.shot.classList.add('tilt');paint(o)});
     o.shot.addEventListener('pointerleave',()=>{o.rx=o.ry=0;o.s=1;o.shot.classList.remove('tilt');paint(o)})});
   /* botones que se acercan al puntero */
-  if(fine)document.querySelectorAll('.contact .btn,header .btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*8}px,${((e.clientY-r.top)/r.height-.5)*8}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+  if(fine&&!reduce)document.querySelectorAll('.contact .btn,header .btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*8}px,${((e.clientY-r.top)/r.height-.5)*8}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
   /* efectos ligados al scroll */
   const hw=document.querySelector('header .wrap'),ct=document.querySelector('.contact h2');
   let pend=false;
   const frame=()=>{pend=false;base();const vh=innerHeight;
-    const hh=hw.offsetHeight,hp=clamp(scrollY/hh,0,1);hw.style.transform=hp?`scale(${(1-hp*.06).toFixed(4)})`:'';hw.style.opacity=hp?(1-hp*.7).toFixed(3):'';
+    if(!reduce){const hh=hw.offsetHeight,hp=clamp(scrollY/hh,0,1);hw.style.transform=hp?`scale(${(1-hp*.06).toFixed(4)})`:'';hw.style.opacity=hp?(1-hp*.7).toFixed(3):'';
     for(const o of projs){const r=o.p.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;let p=clamp((vh-r.top)/(vh*.55),0,1);p=1-Math.pow(1-p,2);
       o.p.style.transform=p<1?`scale(${(.93+.07*p).toFixed(4)})`:'';o.p.style.opacity=p<1?(.35+.65*p).toFixed(3):'';
-      o.py=clamp(((r.top+r.height/2)-vh/2)*-.05,-18,18);paint(o)}
+      o.py=clamp(((r.top+r.height/2)-vh/2)*-.05,-18,18);paint(o)}}
     const lr=lead.getBoundingClientRect();const lp=clamp((vh*.88-lr.top)/(vh*.5),0,1);const n=Math.round(lp*wds.length);wds.forEach((s,i)=>s.classList.toggle('lit',i<n));
-    const cr=ct.getBoundingClientRect();const cp=clamp((vh-cr.top)/(vh*.45),0,1);ct.style.transform=cp<1?`scale(${(.82+.18*cp).toFixed(4)})`:'';};
+    if(!reduce){const cr=ct.getBoundingClientRect();const cp=clamp((vh-cr.top)/(vh*.45),0,1);ct.style.transform=cp<1?`scale(${(.82+.18*cp).toFixed(4)})`:''}};
   const req=()=>{if(!pend){pend=true;requestAnimationFrame(frame)}};
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
 }catch(err){root.classList.remove('fx');document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));addEventListener('scroll',base,{passive:true});base()}
