@@ -250,14 +250,14 @@ header .wrap{transform-origin:50% 0}
 html{scroll-padding-top:86px}
 /* menú tipo píldora flotante */
 nav{background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px max(3vw,10px) 0;pointer-events:none;box-shadow:none!important}
-nav .wrap{pointer-events:auto;max-width:1060px;margin:0 auto;padding:7px 8px 7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 8px 24px rgba(0,0,0,.06);transition:box-shadow .3s}
+nav .wrap{pointer-events:auto;max-width:1060px;margin:0 auto;padding:7px 8px 7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 8px 24px rgba(0,0,0,.06);transition:box-shadow .3s}
 nav.scrolled .wrap{box-shadow:0 14px 34px rgba(0,0,0,.14)}
 .navlinks{top:calc(100% + 10px);right:0;left:auto;width:260px;border-radius:16px;border-width:1px;background:var(--panel);padding:6px 18px;box-shadow:0 18px 40px rgba(0,0,0,.16)}
 nav.open .navlinks{animation:drop .22s ease}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(max-width:760px){nav{padding:8px 10px 0}nav .wrap{padding:6px 6px 6px 14px;gap:6px}.navlinks{left:0;right:0;width:auto;padding:4px 16px 8px}}
 /* portada */
-header.band{background:radial-gradient(48% 70% at 90% 8%,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%),radial-gradient(40% 60% at 4% 100%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%)}
+body{background-image:radial-gradient(42% 380px at 88% 120px,color-mix(in srgb,var(--blue) 13%,transparent),transparent),radial-gradient(34% 320px at 8% 560px,color-mix(in srgb,var(--acc) 8%,transparent),transparent);background-repeat:no-repeat}
 .kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 12px 5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:500;color:var(--soft)}
 .kick i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
@@ -299,17 +299,18 @@ dialog.dlg[open]::backdrop{animation:fade .3s ease}
 dialog.cvdlg{height:min(88dvh,880px)}
 .cvtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .cvtools .pills button{min-height:34px;padding:0 13px}
+.cvmob{display:none}
 .cvframe{flex:1;min-height:0;background:var(--chip)}
 .cvframe iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .dlg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 18px 10px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-@media(max-width:700px){.dlg-grid{grid-template-columns:minmax(0,1fr)}.dlg-grid .shot{aspect-ratio:16/10}.dlg-head{padding:12px 12px 12px 16px}.dlg-body{padding:16px}dialog.dlg{border-radius:18px}.cvhide{display:none}}
+@media(max-width:700px){.cvmob{display:inline-flex}.dlg-grid{grid-template-columns:minmax(0,1fr)}.dlg-grid .shot{aspect-ratio:16/10}.dlg-head{padding:12px 12px 12px 16px}.dlg-body{padding:16px}dialog.dlg{border-radius:18px}.cvhide{display:none}}
 /* CV */
 .cvs{margin-top:40px;scroll-margin-top:96px}
 .cvhead{text-align:center;max-width:640px;margin:0 auto 18px}
 .cvhead p{color:var(--soft);margin-top:8px}
 .cvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:980px;margin:0 auto}
 .cvtile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column;gap:8px;transition:border-color .35s}
-.cvtile small{color:var(--blue);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cvtile small{color:var(--blue);font-weight:500;font-size:14px}
 .cvtile h4{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .cvtile p{color:var(--soft);font-size:15px;flex:1}
 .cvtile .btns{margin-top:10px}
@@ -498,7 +499,7 @@ dialog.cvdlg{height:min(88dvh,880px)}
     <div class="cvtools"><div class="pills" role="group" aria-label="Elegir currículum"><button type="button" data-cvtab="ti" aria-pressed="true">TI</button><button type="button" data-cvtab="admin" aria-pressed="false">Administrativo</button></div><a class="btn sm main cvhide" id="cvdlg-a" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">Abrir PDF</a><button class="dlg-x" type="button" data-close aria-label="Cerrar">×</button></div>
   </div>
   <div class="cvframe"><iframe id="cvdlg-f" title="Vista previa del currículum"></iframe></div>
-  <div class="dlg-foot"><span id="cvdlg-n">Si el PDF no se ve, cambia de visor o ábrelo aparte.</span><span class="btns" style="margin:0"><button class="btn sm" type="button" id="cvdlg-alt">Usar visor alternativo</button><a class="btn sm" id="cvdlg-a2" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">Abrir PDF</a></span></div>
+  <div class="dlg-foot"><span id="cvdlg-n">Si el PDF no se ve, cambia de visor o ábrelo aparte.</span><span class="btns" style="margin:0"><button class="btn sm" type="button" id="cvdlg-alt">Usar visor alternativo</button><a class="btn sm cvmob" id="cvdlg-a2" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">Abrir PDF</a></span></div>
 </dialog>
 
 <script>
@@ -675,8 +676,8 @@ box.append(rail,stage);ol.after(box);ol.hidden=true;show(0);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const q=document.getElementById('certq'),tb=[...document.querySelectorAll('#certtabs button')],none=document.getElementById('certnone'),msg=document.getElementById('certmsg');
 const grid=document.getElementById('certs'),cards=[...grid.children],tal=document.querySelector('.talana'),mods=[...document.querySelectorAll('#mods li')];
-let tab='todo',tm=0;
-const run=()=>{const v=norm(q.value.trim());let n=0,m=0;
+let tab='todo',tm=0,shown=false;
+const run=()=>{if(!shown){shown=true;[...cards,...mods].forEach(e=>{e.style.setProperty('--d','0s');e.classList.add('in')})}const v=norm(q.value.trim());let n=0,m=0;
   cards.forEach(c=>{const on=tab!=='talana'&&(!v||norm(c.textContent).includes(v));c.hidden=!on;if(on)n++});
   mods.forEach(li=>{const on=tab!=='form'&&(!v||norm('talana '+li.textContent).includes(v));li.hidden=!on;if(on)m++});
   grid.hidden=!n;tal.hidden=!m;none.hidden=!!(n+m);
