@@ -347,7 +347,7 @@ dialog.cvdlg{height:min(88dvh,880px)}
 .snav{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .snav button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .snav button:hover{border-color:var(--blue)}
-@media(max-width:900px){.career{grid-template-columns:minmax(0,1fr);gap:10px}.rail{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:4px}.rail button{flex:0 0 auto;min-width:150px;scroll-snap-align:start}}
+@media(max-width:900px){.career{grid-template-columns:minmax(0,1fr);gap:10px}.rail{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}.rail::-webkit-scrollbar{display:none}.rail button{flex:0 0 auto;min-width:150px;scroll-snap-align:start}}
 .cvtile::after,.career::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--blue) 11%,transparent),transparent 65%)}
 /* buscador de certificados */
 .certbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
