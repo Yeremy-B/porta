@@ -70,14 +70,9 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .cvbox .links{justify-content:center}
 nav a.navcv{border:1.5px solid var(--blue);color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:500}
 nav a.navcv:hover,nav a.navcv:focus-visible{background:var(--blue);color:var(--bg)}
-.dark{background:#141517;color:#ececee}
-.dark .lead,.dark .skill p{color:#a9adb4}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.skill{border-top:2px solid #3a3d42;padding-top:16px}
 .skill h3{display:flex;align-items:flex-start;gap:10px}
-.skill h3 i{width:12px;height:12px;border-radius:50%;background:#6ea6ff;flex:none;margin-top:.4em}
 .skill p{margin-top:8px}
-.dark .chips span{background:#1c2840;color:#a9c8ff}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .jobs{list-style:none;margin:0;padding:0}
 .jobs li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
@@ -89,14 +84,11 @@ nav a.navcv:hover,nav a.navcv:focus-visible{background:var(--blue);color:var(--b
 .edu li{padding:12px 0;border-top:1px solid var(--line)}
 .edu b{display:block;font-weight:600;font-size:15px;line-height:1.35}
 .edu span{font-size:14px;color:var(--soft)}
-.contact{background:var(--acc);color:#111214}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .contact p{max-width:52ch;margin-top:10px;font-size:17px}
-.contact .btn{border-color:#111214;color:#111214}
-.contact .btn.main{background:#111214;color:#fff}
 .mail{font-weight:600;overflow-wrap:anywhere}
-.soft{margin-top:30px;color:#a9adb4;max-width:80ch}
-.soft b{color:#ececee;font-weight:600}
+.soft{margin-top:30px;color:var(--soft);max-width:80ch}
+.soft b{color:var(--ink);font-weight:600}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 .mode{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-weight:500;font-size:14px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .mode:hover{border-color:var(--blue)}
@@ -191,8 +183,6 @@ header .btn{padding:0 14px}
 .links a.hit{color:var(--blue)}
 /* copiar correo */
 button.btn{background:transparent;font-family:inherit;cursor:pointer}
-.contact button.btn{color:#111214}
-.contact .copy.ok{background:#111214;color:#fff}
 @media(min-width:601px) and (max-width:900px){.certs .cert:not(.wide):last-child:nth-child(even){grid-column:1/-1}}
 .pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 .firma{display:flex;margin-left:auto}
@@ -226,7 +216,7 @@ h1 .w{display:inline-block}
 .fx .chips span.rv{transform:scale(.8)}
 .fx .chips span.rv.in{transform:none}
 header .wrap{transform-origin:50% 0}
-#habilidades .lead.words{font-size:clamp(19px,2.2vw,26px);line-height:1.4;max-width:46ch;color:#ececee}
+#habilidades .lead.words{font-size:clamp(19px,2.2vw,26px);line-height:1.4;max-width:46ch;color:var(--ink)}
 .words .wd{opacity:.24;transition:opacity .35s}
 .words .wd.lit{opacity:1}
 .jobs li{position:relative}
@@ -318,10 +308,9 @@ dialog.cvdlg{height:min(88dvh,880px)}
 .cvtile.hit{border-color:var(--blue)}
 @media(max-width:760px){.cvgrid{grid-template-columns:minmax(0,1fr)}}
 /* tres áreas como pilares */
-.skill{background:#1d1f22;border:1px solid #2e3136;border-radius:22px;padding:24px;transition:border-color .3s}
-@media(hover:hover){.skill:hover{border-color:#4a505a}}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;transition:border-color .3s}
 .skill h3{flex-direction:column;gap:14px}
-.ico{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;border-radius:13px;background:#1c2840;color:#a9c8ff;font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}
+.ico{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;border-radius:13px;background:var(--bluesoft);color:var(--blue);font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}
 /* trayectoria por etapas */
 .hint{color:var(--soft);margin:-2px 0 14px}
 .career{position:relative;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px}
@@ -649,6 +638,7 @@ const mb=document.getElementById('modo');
 const setMode=m=>{document.documentElement.dataset.mode=m;mb.querySelector('span').textContent=m==='dark'?'Modo claro':'Modo oscuro';mb.setAttribute('aria-pressed',m==='dark');try{localStorage.setItem('modo',m)}catch(e){}};
 setMode(document.documentElement.dataset.mode==='dark'?'dark':'light');
 mb.addEventListener('click',()=>setMode(document.documentElement.dataset.mode==='dark'?'light':'dark'));
+{let picked=false;document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#modo'))picked=true},true);const vt=()=>{const t=document.documentElement.dataset.theme;if(!picked&&(t==='dark'||t==='light')&&t!==document.documentElement.dataset.mode)setMode(t)};vt();new MutationObserver(vt).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}
 
 /* filtro por perfil */
 {
