@@ -257,7 +257,6 @@ nav.open .navlinks{animation:drop .22s ease}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(max-width:760px){nav{padding:8px 10px 0}nav .wrap{padding:6px 6px 6px 14px;gap:6px}.navlinks{left:0;right:0;width:auto;padding:4px 16px 8px}}
 /* portada */
-body{background-image:radial-gradient(42% 380px at 88% 120px,color-mix(in srgb,var(--blue) 13%,transparent),transparent),radial-gradient(34% 320px at 8% 560px,color-mix(in srgb,var(--acc) 8%,transparent),transparent);background-repeat:no-repeat}
 .kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 12px 5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:500;color:var(--soft)}
 .kick i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
@@ -358,43 +357,97 @@ dialog.cvdlg{height:min(88dvh,880px)}
 .none{margin-top:18px;color:var(--soft)}
 .contact p{margin-top:12px}
 @media(prefers-reduced-motion:reduce){dialog.dlg[open],dialog.dlg[open]::backdrop,nav.open .navlinks,.stage.swap>*,.stage.swap::before,.kick i{animation:none}}
-@media print{.jobs[hidden]{display:block!important}.career,.certbar,dialog{display:none!important}}
+@media print{.jobs[hidden],.edu[hidden]{display:block!important}.hero{height:auto!important}.beat{position:relative!important;opacity:1!important;transform:none!important;visibility:visible!important}.cue{display:none!important}.career,.certbar,dialog{display:none!important}}
+
+/* ===== segunda ronda: portada del segundo archivo, contacto en tarjeta, formación por etapas ===== */
+nav b a.home{color:var(--ink);font-size:inherit;font-weight:600;text-decoration:none;padding:4px 0}
+nav b a.home:hover{color:var(--blue)}
+nav b a.home:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.hero{position:relative;margin-top:calc(-1 * var(--navh,64px))}
+.hero-sticky{position:relative;overflow:hidden;background:radial-gradient(62% 52% at 50% 42%,color-mix(in srgb,var(--blue) 15%,transparent),transparent 72%),radial-gradient(45% 42% at 74% 70%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%)}
+.beat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--navh,64px) + 48px) max(5vw,18px) 40px}
+.beat h1{font-size:clamp(42px,8vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:700;max-width:12ch}
+.beat .role{margin-top:18px;font-size:clamp(16px,1.9vw,20px);font-weight:500;max-width:46ch}
+.beat .btns{justify-content:center;margin-top:26px}
+.b2{padding-top:24px;padding-bottom:72px}
+.b2 h2{font-size:clamp(30px,4.6vw,58px);line-height:1.04;letter-spacing:-.035em;max-width:18ch;margin-bottom:14px}
+.b2 .lead{margin:0 auto 26px;max-width:54ch;font-size:clamp(16px,1.6vw,19px)}
+.b2 .read{width:min(600px,100%);text-align:left}
+.cue{display:none;position:absolute;bottom:24px;left:50%;transform:translateX(-50%);flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--soft);transition:opacity .3s;pointer-events:none}
+.cue i{display:block;width:1px;height:28px;background:linear-gradient(180deg,var(--soft),transparent)}
+.hero.live{height:175vh}
+.hero.live .hero-sticky{position:sticky;top:0;height:100vh;height:100svh}
+.hero.live .beat{position:absolute;inset:0;justify-content:center;padding-bottom:40px}
+.hero.live .b2{opacity:0;visibility:hidden;pointer-events:none;padding-top:calc(var(--navh,64px) + 24px)}
+.hero.live .cue{display:flex}
+@media(max-width:760px){.hero.live{height:160vh}.beat h1{font-size:clamp(40px,11vw,60px)}.beat .btns .btn{min-height:42px;padding:0 15px}}
+@media(max-width:420px){.b2 .read span{font-size:11.5px}.b2 .read strong{font-size:24px}}
+/* habilidades con el mismo fondo que el resto */
+#habilidades .skill{background:var(--panel);border-color:var(--line)}
+@media(hover:hover){#habilidades .skill:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}}
+#habilidades .ico{background:var(--bluesoft);color:var(--blue)}
+#habilidades .skill p{color:var(--soft)}
+#habilidades .lead.words{color:var(--ink)}
+#habilidades .soft{color:var(--soft)}
+#habilidades .soft b{color:var(--ink)}
+/* experiencia y formación una bajo otra */
+.stack{display:grid;gap:clamp(44px,6vw,72px)}
+.career{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+.career.edu-c{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.career.edu-c .rail{max-height:470px;overflow-y:auto;scrollbar-width:thin}
+.career.edu-c .rail button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.career.edu-c .stage{justify-content:center}
+@media(max-width:900px){.career,.career.edu-c{grid-template-columns:minmax(0,1fr)}.career.edu-c .rail{max-height:none;overflow-y:visible;overflow-x:auto}.career.edu-c .rail button{min-width:200px;max-width:240px}}
+/* contacto en tarjeta, sin el naranjo */
+.contact{background:transparent;color:var(--ink)}
+.contact .wrap{display:block}
+.finale{position:relative;text-align:center;border-radius:28px;padding:clamp(36px,6vw,72px) clamp(20px,4vw,48px);border:1px solid var(--line);background:radial-gradient(60% 80% at 50% 0%,color-mix(in srgb,var(--blue) 16%,transparent),transparent 72%),radial-gradient(45% 60% at 80% 100%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%),var(--panel);box-shadow:0 26px 64px rgba(0,0,0,.08)}
+:root[data-mode=dark] .finale{box-shadow:0 28px 70px rgba(0,0,0,.45)}
+.finale h2{font-size:clamp(34px,5.2vw,64px);letter-spacing:-.04em}
+.contact .finale p{margin:12px auto 28px;max-width:48ch;color:var(--soft)}
+.finale .btns{justify-content:center;margin-top:0}
+.contact .btn{border-color:var(--ink);color:var(--ink)}
+.contact .btn.main{background:var(--ink);color:var(--bg)}
+.contact .btn:hover{border-color:var(--blue)}
+.contact h2{transform-origin:50% 100%}
+/* CV: imagen de la primera hoja cuando el PDF no puede abrirse aquí */
+.cvimg{display:none;height:100%;overflow:auto;padding:16px;text-align:center}
+.cvimg img{display:block;margin:0 auto;max-width:100%;height:auto;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+dialog.noframe .cvimg{display:block}
+dialog.noframe iframe{display:none}
+@media(prefers-reduced-motion:reduce){.cue{transition:none}}
 
 </style>
 <script>{let m='light';try{m=localStorage.getItem('modo')||'light'}catch(e){}document.documentElement.dataset.mode=m}</script>
 </head>
 <body>
-<nav><div class="wrap"><b>Yeremy Briones</b><span class="navlinks" id="navlinks"><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#contacto">Contacto</a></span><a class="navcv" href="#cvs">CVs</a><button class="mode" id="modo" type="button" aria-pressed="false"><i></i><span>Modo oscuro</span></button><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú"><i></i></button></div></nav>
+<nav><div class="wrap"><b><a class="home" href="#inicio" aria-label="Yeremy Briones, volver al inicio">Yeremy Briones</a></b><span class="navlinks" id="navlinks"><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#certificados">Certificados</a><a href="#contacto">Contacto</a></span><a class="navcv" href="#cvs">CVs</a><button class="mode" id="modo" type="button" aria-pressed="false"><i></i><span>Modo oscuro</span></button><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú"><i></i></button></div></nav>
 
-<header class="band"><div class="wrap">
-  <div class="top">
-    <div>
+<header class="hero" id="inicio">
+  <div class="hero-sticky">
+    <div class="beat b1">
       <p class="kick"><i aria-hidden="true"></i>Chile · Disponible para nuevos desafíos</p>
       <h1>Yeremy Briones Herrera</h1>
       <p class="role">Desarrollador Full Stack Junior <span>·</span> Soporte TI <span>·</span> Asistente administrativo y comercial</p>
-      <p class="lead">Construyo aplicaciones web progresivas que funcionan sin conexión, entienden la voz y usan IA para ahorrar trabajo. Antes de programar, pasé años reparando equipos y atendiendo usuarios, y hoy también llevo procesos administrativos y comerciales: contabilidad, remuneraciones, bases de datos y prospección de empresas. Diseño pensando en quien usa el sistema todos los días. Vivo en Chile.</p>
       <div class="btns">
         <a class="btn main" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="#cvs">Ver CVs</a>
         <a class="btn" href="https://github.com/Yeremy-B" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/yeremy-briones-herrera" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-    <div class="read">
-      <div><strong>7+</strong><span>años en soporte técnico</span></div>
-      <div><strong>6</strong><span>apps con código abierto en GitHub</span></div>
-      <div><strong>25</strong><span>certificados, 15 de ellos de Talana</span></div>
+    <div class="beat b2">
+      <h2>Construyo apps que funcionan sin conexión, entienden la voz y usan IA.</h2>
+      <p class="lead">Antes de programar pasé años reparando equipos y atendiendo usuarios. Hoy también llevo contabilidad, remuneraciones y prospección de empresas.</p>
+      <div class="read">
+        <div><strong>7+</strong><span>años en soporte técnico</span></div>
+        <div><strong>6</strong><span>apps con código abierto en GitHub</span></div>
+        <div><strong>25</strong><span>certificados, 15 de ellos de Talana</span></div>
+      </div>
     </div>
+    <div class="cue" aria-hidden="true"><span>Desliza</span><i></i></div>
   </div>
-  <div class="fig" aria-label="Trayectoria de 2018 a 2026 dibujada como una onda de voz que crece con el tiempo"><svg id="wave" role="img"></svg></div>
-  <ol class="miles">
-    <li><b>Dic 2018</b>Práctica de soporte TI en SENAMA</li>
-    <li><b>Mar 2019</b>Soporte técnico independiente</li>
-    <li><b>Nov 2024</b>Bootcamp Full Stack en Generation Chile</li>
-    <li><b>Jun–Oct 2026</b>Práctica comercial y administrativa en TACAL</li>
-    <li><b>Ago–Dic 2026</b>Apps de voz y plataforma con tutor IA</li>
-    <li><b>Nov 2026</b>Certificación en Talana: remuneraciones y RRHH</li>
-  </ol>
-</div></header>
+</header>
 
 <section class="band" id="proyectos" style="padding-top:0"><div class="wrap">
   <div class="sec-head">
@@ -412,7 +465,7 @@ dialog.cvdlg{height:min(88dvh,880px)}
   </div>
 </div></section>
 
-<section class="band dark" id="habilidades"><div class="wrap">
+<section class="band" id="habilidades"><div class="wrap">
   <h2>Tres áreas que se apoyan entre sí</h2>
   <p class="lead" style="margin-bottom:30px">Programo, mantengo los equipos donde corre el software y entiendo los procesos administrativos que ese software tiene que resolver.</p>
   <div class="skills">
@@ -426,7 +479,7 @@ dialog.cvdlg{height:min(88dvh,880px)}
   <p class="soft"><b>Cómo trabajo:</b> en equipo y en entornos multidisciplinarios, me adapto rápido a herramientas nuevas, resuelvo problemas con método y cuido la puntualidad y la calidad de lo que entrego.</p>
 </div></section>
 
-<section class="band" id="experiencia"><div class="wrap cols">
+<section class="band" id="experiencia"><div class="wrap stack">
   <div>
     <h2>Experiencia</h2>
     <p class="hint">Elige una etapa para ver qué hice en cada lugar.</p>
@@ -440,6 +493,7 @@ dialog.cvdlg{height:min(88dvh,880px)}
   </div>
   <div>
     <h2>Formación</h2>
+    <p class="hint">Elige un curso para ver dónde y cuándo lo hice.</p>
     <ul class="edu">
       <li><b>Asistencia Administrativa Contable Avanzada</b><span>Fundación TACAL</span></li>
       <li><b>Talana: remuneraciones, licencias médicas, asistencia y turnos</b><span>Academia Talana · nov 2026</span></li>
@@ -475,16 +529,17 @@ dialog.cvdlg{height:min(88dvh,880px)}
 </div></section>
 
 <section class="band contact" id="contacto"><div class="wrap">
+  <div class="finale">
   <div>
     <h2>Conversemos</h2>
     <p>Disponible para entrevistas y proyectos en desarrollo web, soporte TI o gestión administrativa y comercial en Chile.</p>
   </div>
   <div class="btns">
     <a class="btn main" href="mailto:ybrionesherrera00@gmail.com">Enviar correo</a>
-    <button class="btn copy" type="button" id="copiar" data-mail="ybrionesherrera00@gmail.com">Copiar correo</button>
     <a class="btn" href="https://wa.me/56927643043" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     <a class="btn" href="https://www.linkedin.com/in/yeremy-briones-herrera" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a class="btn" href="https://github.com/Yeremy-B" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
   </div>
 </div></section>
 <footer><div class="wrap pie"><span>Yeremy Briones Herrera · Chile · 2026</span><span class="firma"><img src="marca/firma-hecho-por-ybh.svg" width="128" height="22" alt="Hecho por Y_B_H"></span></div></footer>
@@ -498,7 +553,7 @@ dialog.cvdlg{height:min(88dvh,880px)}
   <div class="dlg-head"><div><small>Vista previa</small><h3 id="cvdlg-t">CV Desarrollo y Soporte TI</h3></div>
     <div class="cvtools"><div class="pills" role="group" aria-label="Elegir currículum"><button type="button" data-cvtab="ti" aria-pressed="true">TI</button><button type="button" data-cvtab="admin" aria-pressed="false">Administrativo</button></div><a class="btn sm main cvhide" id="cvdlg-a" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">Abrir PDF</a><button class="dlg-x" type="button" data-close aria-label="Cerrar">×</button></div>
   </div>
-  <div class="cvframe"><iframe id="cvdlg-f" title="Vista previa del currículum"></iframe></div>
+  <div class="cvframe"><iframe id="cvdlg-f" title="Vista previa del currículum"></iframe><div class="cvimg"><img id="cvdlg-img" alt="Primera hoja del currículum" width="820" height="1061"></div></div>
   <div class="dlg-foot"><span id="cvdlg-n">Si el PDF no se ve, cambia de visor o ábrelo aparte.</span><span class="btns" style="margin:0"><button class="btn sm" type="button" id="cvdlg-alt">Usar visor alternativo</button><a class="btn sm cvmob" id="cvdlg-a2" href="https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf" target="_blank" rel="noopener">Abrir PDF</a></span></div>
 </dialog>
 
@@ -581,23 +636,6 @@ const T=[
 ];
 document.getElementById('certs').innerHTML=C.map(c=>`<div class="cert${c.w?' wide':''}"><small>${esc(c.o)}</small><b>${esc(c.t)}</b><p>${esc(c.d)}</p>${c.f?`<a href="${esc(U+c.f)}" target="_blank" rel="noopener">Ver certificado</a>`:''}</div>`).join('');
 document.getElementById('mods').innerHTML=T.map(m=>`<li><b>${esc(m[0])}</b><span>${esc(m[1])}</span><a href="${esc(U+'talana-'+m[2]+'.pdf')}" target="_blank" rel="noopener" aria-label="Ver certificado de ${esc(m[0])}">Ver</a></li>`).join('');
-const svg=document.getElementById('wave');
-const M=[2018.92,2019.17,2024.83,2026.42,2026.6,2026.83];
-const draw=()=>{
-  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const x0=4,x1=W-4,y0=8,yb=H-26,mid=(y0+yb)/2,half=(yb-y0)/2,a=2018,b=2027;
-  const X=t=>x0+(t-a)/(b-a)*(x1-x0);
-  let s=7,rnd=()=>(s=s*16807%2147483647)/2147483647;
-  const step=W<520?5:6,bw=step-2;let bars='';
-  for(let x=x0;x<x1-bw;x+=step){const t=a+(x-x0)/(x1-x0)*(b-a);
-    const grow=t<2024.83?.22+.05*(t-a):.6+.35*Math.min(1,(t-2024.83)/2);
-    const h=Math.max(3,half*grow*(.45+.55*rnd()));
-    const hot=t>=2024.83;bars+=`<rect x="${x.toFixed(1)}" y="${(mid-h).toFixed(1)}" width="${bw}" height="${(h*2).toFixed(1)}" rx="${bw/2}" fill="${hot?'var(--acc)':'currentColor'}" opacity="${hot?1:.55}" style="animation-delay:${(-rnd()*2.4).toFixed(2)}s"/>`}
-  let ticks='';for(let y=2018;y<=2026;y++){if(W<520&&y%2)continue;const xx=X(y);ticks+=`<line x1="${xx}" x2="${xx}" y1="${yb+4}" y2="${yb+10}" stroke="currentColor" stroke-opacity=".5"/><text x="${xx}" y="${H-2}" font-size="13" text-anchor="${y==2018?'start':'middle'}" fill="currentColor" fill-opacity=".7">${y}</text>`}
-  let marks=M.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${y0}" y2="${yb}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${X(t)}" cy="${y0+3}" r="4" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`).join('');
-  svg.innerHTML=`<g class="wave">${bars}</g>${marks}<line x1="${x0}" x2="${x1}" y1="${yb+4}" y2="${yb+4}" stroke="currentColor" stroke-opacity=".35"/>${ticks}`;
-};
-const ro=new ResizeObserver(draw);ro.observe(svg);
 const nv=document.querySelector('nav'),mn=document.getElementById('menu');
 const closeMenu=()=>{nv.classList.remove('open');mn.setAttribute('aria-expanded','false');mn.setAttribute('aria-label','Abrir menú')};
 mn.addEventListener('click',()=>{const o=nv.classList.toggle('open');mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
@@ -623,53 +661,56 @@ btns.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p,true)));
 let start='todo';try{const q=new URL(location.href).searchParams.get('perfil');if(q==='ti'||q==='admin')start=q}catch(e){}
 if(start!=='todo')setP(start,false);
 }
-/* copiar correo */
-{
-const cb=document.getElementById('copiar');let t=0;
-const done=ok=>{cb.textContent=ok?'Correo copiado':cb.dataset.mail;cb.classList.toggle('ok',ok);clearTimeout(t);t=setTimeout(()=>{cb.textContent='Copiar correo';cb.classList.remove('ok')},2200)};
-cb.setAttribute('aria-live','polite');
-cb.addEventListener('click',()=>{const m=cb.dataset.mail;
-  const fb=()=>{try{const ta=document.createElement('textarea');ta.value=m;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}};
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(m).then(()=>done(true),fb);else fb()});
-}
 /* vista previa del CV */
 {
-const CV={ti:{t:'CV Desarrollo y Soporte TI',u:'https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf'},admin:{t:'CV Administrativo y Contable',u:'https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf'}};
+const CV={ti:{t:'CV Desarrollo y Soporte TI',u:'https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-desarrollo-web-ti.pdf',i:'cv/cv-yeremy-briones-desarrollo-web-ti.jpg'},admin:{t:'CV Administrativo y Contable',u:'https://yeremy-b.github.io/porta/cv/cv-yeremy-briones-administrativo-contable.pdf',i:'cv/cv-yeremy-briones-administrativo-contable.jpg'}};
 const d=document.getElementById('cvdlg'),fr=document.getElementById('cvdlg-f'),alt=document.getElementById('cvdlg-alt'),note=document.getElementById('cvdlg-n');
-let cur='ti',useAlt=matchMedia('(pointer: coarse)').matches;
+let cur='ti',useAlt=matchMedia('(pointer: coarse)').matches,noFrame=false;
+try{noFrame=window.self!==window.top}catch(e){noFrame=true}
+const img=document.getElementById('cvdlg-img');
+document.addEventListener('securitypolicyviolation',e=>{if(/frame|child|default/.test(e.effectiveDirective||e.violatedDirective||'')&&!noFrame){noFrame=true;load(cur)}});
 const load=k=>{cur=CV[k]?k:'ti';const c=CV[cur];
   document.getElementById('cvdlg-t').textContent=c.t;document.getElementById('cvdlg-a').href=c.u;document.getElementById('cvdlg-a2').href=c.u;
   d.querySelectorAll('[data-cvtab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cvtab===cur));
   alt.textContent=useAlt?'Usar visor del navegador':'Usar visor alternativo';
   note.textContent=useAlt?'Estás viendo el visor alternativo de Google.':'Si el PDF no se ve, cambia de visor o ábrelo aparte.';
+  d.classList.toggle('noframe',noFrame);alt.hidden=noFrame;
+  if(noFrame){img.src=c.i;fr.removeAttribute('src');note.textContent='Esta es la primera hoja. Abre el PDF para verlo completo.';d.querySelector('.cvimg').scrollTop=0;return}
   fr.src=useAlt?'https://docs.google.com/gview?embedded=true&url='+encodeURIComponent(c.u):c.u+'#view=FitH'};
 document.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',()=>{load(b.dataset.cv);openDlg(d)}));
 d.querySelectorAll('[data-cvtab]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.cvtab)));
 alt.addEventListener('click',()=>{useAlt=!useAlt;load(cur)});
 d.addEventListener('close',()=>{fr.src='about:blank'});
 }
-/* trayectoria por etapas, armada desde la lista de experiencia */
+/* experiencia y formación por etapas, armadas desde sus listas */
 {
-const ol=document.querySelector('.jobs');
-const items=[...ol.children].map(li=>({time:li.querySelector('time').textContent,title:li.querySelector('b').textContent,org:li.querySelector('em').textContent,desc:li.querySelector('p').textContent}));
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-const box=mk('div','career'),rail=mk('div','rail'),stage=mk('div','stage');
-rail.setAttribute('role','tablist');rail.setAttribute('aria-label','Etapas de mi experiencia');
-stage.id='etapa-panel';stage.setAttribute('role','tabpanel');stage.tabIndex=0;
-const tabs=items.map((it,i)=>{const b=mk('button');b.type='button';b.id='etapa-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','etapa-panel');b.append(mk('time','',it.time),mk('span','',it.org));rail.append(b);return b});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cur=0;
-const show=(i,focus)=>{cur=(i+items.length)%items.length;const it=items[cur];
-  tabs.forEach((b,j)=>{const on=j===cur;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
-  stage.setAttribute('aria-labelledby','etapa-'+cur);stage.replaceChildren(mk('small','',it.time),mk('h3','',it.title),mk('em','',it.org),mk('p','',it.desc));
-  const nav=mk('div','snav'),pv=mk('button','','←'),nx=mk('button','','→');pv.type=nx.type='button';pv.setAttribute('aria-label','Etapa anterior');nx.setAttribute('aria-label','Etapa siguiente');
-  pv.addEventListener('click',()=>show(cur-1));nx.addEventListener('click',()=>show(cur+1));nav.append(pv,mk('span','',(cur+1)+' de '+items.length),nx);stage.append(nav);
-  if(!still){stage.classList.remove('swap');void stage.offsetWidth;stage.classList.add('swap')}
-  const b=tabs[cur];if(rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:Math.max(0,b.offsetLeft-12),behavior:still?'auto':'smooth'});
-  if(focus)b.focus({preventScroll:true})};
-tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
-rail.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight'||k==='ArrowDown')n=cur+1;else if(k==='ArrowLeft'||k==='ArrowUp')n=cur-1;else if(k==='Home')n=0;else if(k==='End')n=items.length-1;if(n!=null){e.preventDefault();show(n,true)}});
-box.append(rail,stage);ol.after(box);ol.hidden=true;show(0);
+const build=(list,items,label,px,cls)=>{
+  const box=mk('div','career'+(cls?' '+cls:'')),rail=mk('div','rail'),stage=mk('div','stage');
+  rail.setAttribute('role','tablist');rail.setAttribute('aria-label',label);
+  stage.id=px+'-panel';stage.setAttribute('role','tabpanel');stage.tabIndex=0;
+  const tabs=items.map((it,i)=>{const b=mk('button');b.type='button';b.id=px+'-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls',px+'-panel');b.append(mk('time','',it.time||it.org),mk('span','',it.tab));rail.append(b);return b});
+  let cur=0;
+  const show=(i,focus)=>{cur=(i+items.length)%items.length;const it=items[cur];
+    tabs.forEach((b,j)=>{const on=j===cur;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+    stage.setAttribute('aria-labelledby',px+'-'+cur);
+    const parts=[];if(it.time)parts.push(mk('small','',it.time));parts.push(mk('h3','',it.title),mk('em','',it.org));if(it.desc)parts.push(mk('p','',it.desc));
+    stage.replaceChildren(...parts);
+    const nav=mk('div','snav'),pv=mk('button','','←'),nx=mk('button','','→');pv.type=nx.type='button';pv.setAttribute('aria-label','Anterior');nx.setAttribute('aria-label','Siguiente');
+    pv.addEventListener('click',()=>show(cur-1));nx.addEventListener('click',()=>show(cur+1));nav.append(pv,mk('span','',(cur+1)+' de '+items.length),nx);stage.append(nav);
+    if(!still){stage.classList.remove('swap');void stage.offsetWidth;stage.classList.add('swap')}
+    const b=tabs[cur];
+    if(rail.scrollWidth>rail.clientWidth+2)rail.scrollTo({left:Math.max(0,b.offsetLeft-12),behavior:still?'auto':'smooth'});
+    else if(rail.scrollHeight>rail.clientHeight+2){const t=b.offsetTop,bt=t+b.offsetHeight;if(t<rail.scrollTop||bt>rail.scrollTop+rail.clientHeight)rail.scrollTo({top:Math.max(0,t-8),behavior:still?'auto':'smooth'})}
+    if(focus)b.focus({preventScroll:true})};
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+  rail.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight'||k==='ArrowDown')n=cur+1;else if(k==='ArrowLeft'||k==='ArrowUp')n=cur-1;else if(k==='Home')n=0;else if(k==='End')n=items.length-1;if(n!=null){e.preventDefault();show(n,true)}});
+  box.append(rail,stage);list.after(box);list.hidden=true;show(0)};
+const jobs=document.querySelector('.jobs');
+build(jobs,[...jobs.children].map(li=>{const org=li.querySelector('em').textContent;return{time:li.querySelector('time').textContent,title:li.querySelector('b').textContent,org,desc:li.querySelector('p').textContent,tab:org}}),'Etapas de mi experiencia','etapa','');
+const edu=document.querySelector('.edu');
+build(edu,[...edu.children].map(li=>{const t=li.querySelector('b').textContent,s=li.querySelector('span').textContent.split(' · ');return{time:s.slice(1).join(' · '),title:t,org:s[0],desc:'',tab:t}}),'Mis cursos y estudios','curso','edu-c');
 }
 /* buscador y pestañas de certificados */
 {
@@ -697,23 +738,6 @@ const nav=document.querySelector('nav');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* luz que sigue el puntero en las tarjetas */
 if(fine)document.querySelectorAll('.proj,.cert,.cvtile,.talana,.career').forEach(el=>{el.classList.add('glow');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-/* la onda reacciona al puntero */
-const fig=document.querySelector('.fig'),svg=document.getElementById('wave'),miles=[...document.querySelectorAll('.miles li')];
-const tip=document.createElement('span');tip.className='wtip';tip.setAttribute('aria-hidden','true');fig.appendChild(tip);
-let bars=[],raf=0,px=null;
-const grab=()=>{bars=[...svg.querySelectorAll('.wave rect')].map(r=>{const h=+r.getAttribute('height'),y=+r.getAttribute('y');return{r,x:+r.getAttribute('x'),h,mid:y+h/2,cur:0}})};
-new MutationObserver(grab).observe(svg,{childList:true});grab();
-const tick=()=>{raf=0;const H=svg.clientHeight,max=(H-34)/2;let moving=false;
-  for(const b of bars){const t=px==null?0:Math.exp(-((b.x-px)**2)/(2*38*38))*Math.max(0,max*2-b.h)*.75;b.cur+=(t-b.cur)*(reduce?1:.2);if(Math.abs(t-b.cur)>.3)moving=true;const h=b.h+b.cur;b.r.setAttribute('height',h.toFixed(1));b.r.setAttribute('y',(b.mid-h/2).toFixed(1))}
-  if(moving)raf=requestAnimationFrame(tick)};
-const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-const M=[2018.92,2019.17,2024.83,2026.42,2026.6,2026.83];
-const onMove=e=>{const r=svg.getBoundingClientRect();px=clamp(e.clientX-r.left,4,r.width-4);const t=2018+(px-4)/(r.width-8)*9;
-  tip.textContent=Math.floor(t);tip.style.left=clamp(px,22,r.width-22)+'px';fig.classList.add('hov');
-  let best=-1,bd=1e9;M.forEach((m,i)=>{const d=Math.abs((m-2018)/9*(r.width-8)+4-px);if(d<bd){bd=d;best=i}});
-  miles.forEach((li,i)=>li.classList.toggle('on',i===best&&bd<26));kick()};
-const onLeave=()=>{px=null;fig.classList.remove('hov');miles.forEach(li=>li.classList.remove('on'));kick()};
-fig.addEventListener('pointermove',onMove);fig.addEventListener('pointerdown',onMove);fig.addEventListener('pointerleave',onLeave);fig.addEventListener('pointercancel',onLeave);
 /* modo claro/oscuro con círculo que se expande desde el botón */
 const mb=document.getElementById('modo');
 mb.addEventListener('click',e=>{
@@ -735,7 +759,6 @@ try{
   add([...h1.querySelectorAll('.w')],.09);
   add([...document.querySelectorAll('header .role,header .lead,header .btns,header .read')],.12);
   document.querySelectorAll('header .role,header .lead,header .btns,header .read').forEach(el=>el.style.setProperty('--d',(parseFloat(el.style.getPropertyValue('--d'))+.3)+'s'));
-  add(miles,.08);miles.forEach(li=>li.style.setProperty('--d',(parseFloat(li.style.getPropertyValue('--d'))+1)+'s'));
   /* secciones */
   document.querySelectorAll('.sec-head,#habilidades>.wrap>h2,#experiencia h2,#experiencia .hint,.career,.cvs .cvhead,.talana,.soft,.certbar,header .kick').forEach(el=>el.classList.add('rv'));
   add([...document.querySelectorAll('.cvtile')],.1);
@@ -746,14 +769,13 @@ try{
   if(reduce)document.querySelectorAll('.proj').forEach(el=>el.classList.add('rv'));
   /* aparecer al entrar en pantalla */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv,.fig').forEach(el=>io.observe(el));
-  fig.addEventListener('transitionend',e=>{if(e.propertyName==='clip-path')fig.classList.add('done')});
-  setTimeout(()=>{if(fig.classList.contains('in'))fig.classList.add('done')},4000);
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   document.addEventListener('transitionend',e=>{const t=e.target;if(e.propertyName==='opacity'&&t.classList&&t.classList.contains('rv')&&t.classList.contains('in'))t.classList.add('settled')},true);
-  /* cifras que cuentan */
+  /* cifras que cuentan, cuando aparece la segunda parte de la portada */
+  const counters=[];let counted=false;const runCount=()=>{if(counted)return;counted=true;counters.forEach(f=>f())};
   document.querySelectorAll('.read strong').forEach(el=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],suf=m[2];el.textContent='0'+suf;
     const go=()=>{const t0=performance.now(),dur=1400;const f=now=>{const p=clamp((now-t0)/dur,0,1),k=1-Math.pow(1-p,3);el.textContent=Math.round(n*k)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();setTimeout(go,700)}});o.observe(el)});
+    counters.push(()=>setTimeout(go,250))});
   /* texto que se ilumina palabra por palabra */
   const lead=document.querySelector('#habilidades .lead');const lw=lead.textContent.trim().split(/\s+/);lead.textContent='';lead.classList.add('words');
   const wds=lw.map((w,i)=>{if(i)lead.append(' ');const s=document.createElement('span');s.className='wd';s.textContent=w;lead.append(s);return s});
@@ -765,10 +787,25 @@ try{
   /* botones que se acercan al puntero */
   if(fine&&!reduce)document.querySelectorAll('.contact .btn,header .btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*8}px,${((e.clientY-r.top)/r.height-.5)*8}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
   /* efectos ligados al scroll */
-  const hw=document.querySelector('header .wrap'),ct=document.querySelector('.contact h2');
+  /* portada en dos tiempos al bajar (sin anillos) */
+  const hero=document.querySelector('.hero'),b1=hero.querySelector('.b1'),b2=hero.querySelector('.b2'),cue=hero.querySelector('.cue');
+  const setLive=()=>{root.style.setProperty('--navh',nav.offsetHeight+'px');hero.classList.toggle('live',innerHeight>=560)};
+  setLive();addEventListener('resize',setLive);
+  const ro2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!hero.classList.contains('live')){ro2.disconnect();runCount()}},{threshold:.4});ro2.observe(b2.querySelector('.read'));
+  const heroFrame=()=>{
+    if(!hero.classList.contains('live')){b1.removeAttribute('style');b2.removeAttribute('style');return}
+    const max=Math.max(1,hero.offsetHeight-innerHeight),p=clamp(-hero.getBoundingClientRect().top/max,0,1);
+    const o1=clamp(1-p*2.4,0,1),o2=clamp((p-.32)*2.5,0,1);
+    b1.style.opacity=o1.toFixed(3);b2.style.opacity=o2.toFixed(3);
+    b1.style.visibility=o1<.02?'hidden':'visible';b2.style.visibility=o2<.02?'hidden':'visible';
+    b1.style.pointerEvents=o1>.35?'auto':'none';b2.style.pointerEvents=o2>.35?'auto':'none';
+    if(!reduce){b1.style.transform=`translateY(${(-p*60).toFixed(1)}px) scale(${(1-p*.06).toFixed(3)})`;b2.style.transform=`translateY(${((1-o2)*40).toFixed(1)}px) scale(${(.96+o2*.04).toFixed(3)})`}
+    cue.style.opacity=p<.08?'1':'0';
+    if(o2>.35)runCount()};
+  const ct=document.querySelector('.contact h2');
   let pend=false;
-  const frame=()=>{pend=false;base();const vh=innerHeight;
-    if(!reduce){const hh=hw.offsetHeight,hp=clamp(scrollY/hh,0,1);hw.style.transform=hp?`scale(${(1-hp*.06).toFixed(4)})`:'';hw.style.opacity=hp?(1-hp*.7).toFixed(3):'';
+  const frame=()=>{pend=false;base();const vh=innerHeight;heroFrame();
+    if(!reduce){
     for(const o of projs){const r=o.p.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;let p=clamp((vh-r.top)/(vh*.55),0,1);p=1-Math.pow(1-p,2);
       o.p.style.transform=p<1?`scale(${(.93+.07*p).toFixed(4)})`:'';o.p.style.opacity=p<1?(.35+.65*p).toFixed(3):'';
       o.py=clamp(((r.top+r.height/2)-vh/2)*-.05,-18,18);paint(o)}}
@@ -776,7 +813,7 @@ try{
     if(!reduce){const cr=ct.getBoundingClientRect();const cp=clamp((vh-cr.top)/(vh*.45),0,1);ct.style.transform=cp<1?`scale(${(.82+.18*cp).toFixed(4)})`:''}};
   const req=()=>{if(!pend){pend=true;requestAnimationFrame(frame)}};
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
-}catch(err){root.classList.remove('fx');document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));addEventListener('scroll',base,{passive:true});base()}
+}catch(err){root.classList.remove('fx');document.querySelector('.hero').classList.remove('live');document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));addEventListener('scroll',base,{passive:true});base()}
 }
 </script>
 </body>
